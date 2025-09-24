@@ -1,0 +1,60 @@
+CREATE TABLE Theatre (
+    theatre_id INT AUTO_INCREMENT PRIMARY KEY,
+    theatre_name VARCHAR(100) NOT NULL,
+    city VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Movie (
+    movie_id VARCHAR(10) PRIMARY KEY,
+    movie_title VARCHAR(100) NOT NULL,
+    duration DECIMAL(3,1) NOT NULL
+);
+
+CREATE TABLE Show (
+    show_id INT AUTO_INCREMENT PRIMARY KEY,
+    theatre_id INT NOT NULL,
+    movie_id VARCHAR(10) NOT NULL,
+    show_date DATE NOT NULL,
+    FOREIGN KEY (theatre_id) REFERENCES Theatre(theatre_id),
+    FOREIGN KEY (movie_id) REFERENCES Movie(movie_id),
+    UNIQUE (theatre_id, movie_id, show_date)
+);
+
+-- Sample entry
+INSERT INTO Movie (movie_id, movie_title, duration) VALUES
+('23i', 'Dasara', 2.0),
+('24o', 'Kisi Ka Bhai Kisi Ki Jaan', 1.5),
+('28z', 'Tu Jhoothi Main Makkar', 1.7),
+('32h', 'Avatar: The Way of Water', 2.5),
+('12m', 'Pathaan', 2.0);
+
+INSERT INTO Theatre (theatre_name, city) VALUES
+('PVR', 'Mangalore'),
+('Cinepolis', 'Mangalore'),
+('Big Cinemas', 'Mangalore'),
+('INOX Garuda', 'Bangalore'),
+('PVR Orion', 'Bangalore'),
+('DRC Cinemas', 'Mysore'),
+('INOX Mall of Mysore', 'Mysore');
+
+-- Mangalore
+INSERT INTO Show (theatre_id, movie_id, show_date) VALUES
+(1, '23i', '2023-04-15'),
+(1, '23i', '2023-04-16'),
+(1, '24o', '2023-04-15'),
+(2, '32h', '2023-04-18'),
+(3, '12m', '2023-04-19');
+
+-- Bangalore
+INSERT INTO Show (theatre_id, movie_id, show_date) VALUES
+(4, '28z', '2023-04-15'),
+(4, '12m', '2023-04-16'),
+(5, '32h', '2023-04-17'),
+(5, '23i', '2023-04-18');
+
+-- Mysore
+INSERT INTO Show (theatre_id, movie_id, show_date) VALUES
+(6, '24o', '2023-04-15'),
+(6, '28z', '2023-04-16'),
+(7, '32h', '2023-04-17'),
+(7, '12m', '2023-04-18');
